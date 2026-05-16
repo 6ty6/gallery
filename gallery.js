@@ -150,7 +150,8 @@ function closeLightbox() {
   $('lightbox').classList.remove('open');
   document.body.style.overflow = '';
   const vid = $('lbVideo');
-  vid.pause(); vid.src = '';
+  vid.pause(); 
+  vid.innerHTML = '';
 }
 
 function showLbItem() {
@@ -168,12 +169,22 @@ function showLbItem() {
     if (item.type === 'video') {
       img.style.display = 'none';
       vid.style.display = 'block';
-      vid.src = item.src;
+      
+      // Clear existing sources
+      vid.innerHTML = '';
+      
+      // Create source element with proper type
+      const source = document.createElement('source');
+      source.src = item.src;
+      source.type = 'video/mp4';
+      vid.appendChild(source);
+      
       vid.load();
       vid.style.opacity = '1';
     } else {
       vid.style.display = 'none';
-      vid.pause(); vid.src = '';
+      vid.pause(); 
+      vid.innerHTML = '';
       img.style.display = 'block';
       img.src = item.src;
       img.alt = item.caption;
