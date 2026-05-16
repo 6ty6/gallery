@@ -26,8 +26,8 @@ const GALLERY = [
   // ── COMMERCIAL ──
   { id:7,  type:'photo', cat:'images', src:'images/17.jpg', thumb:'images/17.jpg', tags:['multi'] },
   { id:8,  type:'photo', cat:'images', src:'images/18.jpg', thumb:'images/18.jpg', tags:['multi'] },
-  { id:9,  type:'photo', cat:'images', src:'images/19.PNG', thumb:'images/19.PNG', tags:['multi'] },
-  { id:10, type:'photo', cat:'images', src:'images/20.PNG', thumb:'images/20.PNG', tags:['multi'] },
+  { id:9,  type:'photo', cat:'images', src:'images/19.png', thumb:'images/19.png', tags:['multi'] },
+  { id:10, type:'photo', cat:'images', src:'images/20.png', thumb:'images/20.png', tags:['multi'] },
 
   // ── IN PROGRESS ──
   { id:11, type:'photo', cat:'images', src:'images/21.jpg', thumb:'images/21.jpg', tags:['multi'] },
@@ -35,10 +35,10 @@ const GALLERY = [
   { id:13, type:'photo', cat:'images', src:'images/23.jpg', thumb:'images/23.jpg', tags:['multi'] },
 
   // ── VIDEOS (placeholder — replace src with real video URLs) ──
-  { id:14, type:'video', cat:'video', src:'images/videos/IMG_2740.mp4', thumb:'images/videos/thumb1.png', tags:['multi'] },
-  { id:15, type:'video', cat:'video', src:'images/videos/IMG_2733.mp4', thumb:'images/videos/thumb2.png', tags:['multi'] },
-  { id:16, type:'video', cat:'video', src:'images/videos/IMG_2734.mp4', thumb:'images/videos/thumb3.png', tags:['multi'] },
-  { id:17, type:'video', cat:'video', src:'images/videos/IMG_2735.mp4', thumb:'images/videos/thumb4.png', tags:['multi'] }
+  { id:14, type:'video', cat:'video', src:'videos/IMG_2740.mp4', thumb:'videos/thumb1.png', tags:['multi'] },
+  { id:15, type:'video', cat:'video', src:'videos/IMG_2733.mp4', thumb:'videos/thumb2.png', tags:['multi'] },
+  { id:16, type:'video', cat:'video', src:'videos/IMG_2734.mp4', thumb:'videos/thumb3.png', tags:['multi'] },
+  { id:17, type:'video', cat:'video', src:'videos/IMG_2735.mp4', thumb:'videos/thumb4.png', tags:['multi'] }
 ];
 
 // ──────────────────────────────────────────────────────────
@@ -101,6 +101,7 @@ function renderGallery() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:11px;height:11px;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
               Video
             </span>
+            <span class="item-caption">${item.caption}</span>
           </div>
         </div>`;
     } else {
@@ -150,8 +151,7 @@ function closeLightbox() {
   $('lightbox').classList.remove('open');
   document.body.style.overflow = '';
   const vid = $('lbVideo');
-  vid.pause(); 
-  vid.innerHTML = '';
+  vid.pause(); vid.src = '';
 }
 
 function showLbItem() {
@@ -169,22 +169,12 @@ function showLbItem() {
     if (item.type === 'video') {
       img.style.display = 'none';
       vid.style.display = 'block';
-      
-      // Clear existing sources
-      vid.innerHTML = '';
-      
-      // Create source element with proper type
-      const source = document.createElement('source');
-      source.src = item.src;
-      source.type = 'video/mp4';
-      vid.appendChild(source);
-      
+      vid.src = item.src;
       vid.load();
       vid.style.opacity = '1';
     } else {
       vid.style.display = 'none';
-      vid.pause(); 
-      vid.innerHTML = '';
+      vid.pause(); vid.src = '';
       img.style.display = 'block';
       img.src = item.src;
       img.alt = item.caption;
